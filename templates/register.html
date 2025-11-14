@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}User Register{% endblock %}
+{% block content %}
+<div class="card-container">
+  <div class="card-dark p-4 form-card">
+    <h2 class="mb-3 text-center" style="color:#fff;font-weight:700">User Register</h2>
+    <form method="POST" action="{{ url_for('register') }}">
+      <label>Full Name</label>
+      <input name="full_name" class="input-field" required>
+      <label>Username</label>
+      <input name="username" class="input-field" required>
+      <label>Password</label>
+      <input type="password" name="password" class="input-field" required>
+      <label>House Number</label>
+      <input name="house_no" class="input-field" required>
+      <label>Location</label>
+      <select name="location_id" class="input-field" required>
+        {% for loc in locations %}
+          <option value="{{ loc[0] }}">{{ loc[1] }}</option>
+        {% endfor %}
+      </select>
+      <button class="btn btn-primary w-100 mt-2">Register</button>
+    </form>
+    <div class="text-center mt-3">
+      <a href="{{ url_for('login') }}" class="link-info">Already have an account? Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

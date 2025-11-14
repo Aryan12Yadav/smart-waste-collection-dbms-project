@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>{% block title %}Smart Waste{% endblock %}</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    :root{--bg:#181a1b;--card:#1f2021;--nav:#242526;--text:#f0f0f0;--muted:#c7c7c7;--green:#4caf50;--blue:#6dd5ff;}
+    body{background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,'Helvetica Neue',Arial;}
+    .navbar{background:var(--nav)!important;}
+    .navbar .nav-link,.navbar .navbar-brand{color:#e9e9e9!important}
+    .navbar .nav-link:hover{color:var(--blue)!important}
+    .main{max-width:1100px;margin:32px auto;padding:0 16px}
+    .card-dark{background:var(--card);border:1px solid #2b2d2e;border-radius:12px}
+    .btn-primary{background:var(--green);border:none}
+    .btn-worker{background:#007bff;border:none;color:#fff}
+    .input-field{width:100%;padding:12px;border-radius:8px;border:1px solid #3a3c3d;background:#2b2d2e;color:#fff;margin-bottom:14px}
+    .input-field:focus{outline:none;border-color:var(--blue)}
+    .card-container{display:flex;justify-content:center}
+    .form-card{width:100%;max-width:460px} 
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg px-4 py-3">
+  <a class="navbar-brand" href="{{ url_for('index') }}">Smart Waste</a>
+  <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+    <span class="navbar-toggler-icon"></span>
+  </button>
+  <div id="nav" class="collapse navbar-collapse">
+    <ul class="navbar-nav ms-auto">
+      {% if not session.get('user_id') %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">User Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">User Register</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('worker_login') }}">Worker Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('worker_register') }}">Worker Register</a></li>
+      {% else %}
+        {% if session.get('is_worker') == 1 %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">Worker Dashboard</a></li>
+        {% else %}
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('dashboard') }}">User Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('request_pickup') }}">Request Pickup</a></li>
+        {% endif %}
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('logout') }}">Logout</a></li>
+      {% endif %}
+    </ul>
+  </div>
+</nav>
+
+<div class="main">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      {% for category, msg in messages %}
+        <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+          {{ msg }}
+          <button class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      {% endfor %}
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Edit Profile{% endblock %}
+
+{% block content %}
+<div class="card-container">
+    <div class="login-card">
+
+        <h2 style="color:white; text-align:center;">Edit Profile</h2>
+
+        <form method="POST">
+
+            <label style="color:white;">Full Name</label>
+            <input type="text" name="full_name" class="input-field" value="{{ user.full_name }}">
+
+            <label style="color:white;">House Number</label>
+            <input type="text" name="house_no" class="input-field" value="{{ user.house_no }}">
+
+            <label style="color:white;">Location</label>
+            <select name="location_id" class="input-field">
+                {% for loc in locations %}
+                <option value="{{ loc.id }}" {% if loc.id == user.location_id %}selected{% endif %}>
+                    {{ loc.name }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="btn-primary" style="margin-top:20px;">Save Changes</button>
+
+        </form>
+
+    </div>
+</div>
+{% endblock %}

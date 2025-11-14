@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+{% block title %}Worker Dashboard{% endblock %}
+{% block content %}
+
+<h2 class="mb-3">Worker Dashboard</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-6">
+    <div class="card-dark p-3">
+      <div style="font-size:14px;color:#c7c7c7">Pending Requests</div>
+      <div style="font-size:26px;font-weight:800">{{ pending_requests|length }}</div>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card-dark p-3">
+      <div style="font-size:14px;color:#c7c7c7">Completed (yours)</div>
+      <div style="font-size:26px;font-weight:800">{{ completed_requests|length }}</div>
+    </div>
+  </div>
+</div>
+
+<div class="card-dark p-3 mb-4">
+  <h4 class="mb-3">Pending Pickup Requests</h4>
+  {% if pending_requests %}
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Location</th>
+          <th>House No</th>
+          <th>Preferred Time</th>
+          <th>Priority</th>
+          <th>Instructions</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in pending_requests %}
+        <tr>
+          <td>{{ r.location_name }}</td>
+          <td>{{ r.house_no }}</td>
+          <td>{{ r.preferred_time }}</td>
+          <td>{{ r.priority }}</td>
+          <td>{{ r.instructions or "-" }}</td>
+          <td>
+            <a class="btn btn-success btn-sm" href="{{ url_for('complete', req_id=r.id) }}">Complete</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="text-center py-4" style="color:#c7c7c7">No pending requests.</div>
+  {% endif %}
+</div>
+
+<div class="card-dark p-3">
+  <h4 class="mb-3">Completed Requests</h4>
+  {% if completed_requests %}
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Location</th>
+          <th>House No</th>
+          <th>Preferred Time</th>
+          <th>Completed At</th>
+          <th>Instructions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in completed_requests %}
+        <tr>
+          <td>{{ r.location_name }}</td>
+          <td>{{ r.house_no }}</td>
+          <td>{{ r.preferred_time }}</td>
+          <td>{{ r.completed_at }}</td>
+          <td>{{ r.instructions or "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="text-center py-4" style="color:#c7c7c7">No completed requests.</div>
+  {% endif %}
+</div>
+
+{% endblock %}

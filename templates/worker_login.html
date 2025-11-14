@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Worker Login{% endblock %}
+{% block content %}
+<div class="card-container">
+  <div class="card-dark p-4 form-card">
+    <h2 class="mb-2 text-center" style="color:#fff;font-weight:800">Worker Login</h2>
+    <p class="text-center" style="color:var(--muted)">Access all pending & completed pickups</p>
+
+    <form method="POST" action="{{ url_for('worker_login') }}">
+      <label>Worker Username</label>
+      <input name="username" class="input-field" required>
+      <label>Password</label>
+      <input type="password" name="password" class="input-field" required>
+      <button class="btn btn-worker w-100 mt-2">Login as Worker</button>
+    </form>
+
+    <div class="d-flex justify-content-between mt-3">
+      <a href="{{ url_for('worker_register') }}" class="link-info">Worker Register</a>
+      <a href="{{ url_for('login') }}" class="link-light">User Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

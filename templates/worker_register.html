@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Worker Register{% endblock %}
+{% block content %}
+<div class="card-container">
+  <div class="card-dark p-4 form-card">
+    <h2 class="mb-3 text-center" style="color:#fff;font-weight:700">Worker Register</h2>
+    <form method="POST" action="{{ url_for('worker_register') }}">
+      <label>Full Name</label>
+      <input name="full_name" class="input-field" required>
+      <label>Username</label>
+      <input name="username" class="input-field" required>
+      <label>Password</label>
+      <input type="password" name="password" class="input-field" required>
+      <button class="btn btn-worker w-100 mt-2">Register Worker</button>
+    </form>
+    <div class="text-center mt-3">
+      <a href="{{ url_for('worker_login') }}" class="link-info">Already a worker? Login</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

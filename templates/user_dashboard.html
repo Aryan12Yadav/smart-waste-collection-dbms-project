@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}User Dashboard{% endblock %}
+{% block content %}
+
+<h2 class="mb-3">Welcome, {{ user.full_name }}</h2>
+
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="card-dark p-3">
+      <div style="font-size:14px;color:#c7c7c7">House Number</div>
+      <div style="font-size:22px;font-weight:700">{{ user.house_no }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card-dark p-3">
+      <div style="font-size:14px;color:#c7c7c7">Recent Requests</div>
+      <div style="font-size:22px;font-weight:700">{{ requests|length }}</div>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="card-dark p-3 d-flex align-items-end justify-content-between">
+      <div>
+        <div style="font-size:14px;color:#c7c7c7">User</div>
+        <div style="font-size:22px;font-weight:700">{{ user.username }}</div>
+      </div>
+      <a class="btn btn-primary" href="{{ url_for('request_pickup') }}">New Request</a>
+    </div>
+  </div>
+</div>
+
+<div class="card-dark p-3">
+  <div class="d-flex justify-content-between align-items-center mb-2">
+    <h4 class="m-0">Recent Pickup Requests</h4>
+    <a class="btn btn-outline-light btn-sm" href="{{ url_for('request_pickup') }}">Request Pickup</a>
+  </div>
+
+  {% if requests %}
+  <div class="table-responsive">
+    <table class="table table-dark table-hover align-middle">
+      <thead>
+        <tr>
+          <th>Requested At</th>
+          <th>Preferred Time</th>
+          <th>Priority</th>
+          <th>Status</th>
+          <th>Instructions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in requests %}
+        <tr>
+          <td>{{ r.requested_at }}</td>
+          <td>{{ r.preferred_time }}</td>
+          <td>{{ r.priority }}</td>
+          <td>{{ r.status }}</td>
+          <td>{{ r.instructions or "-" }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="text-center py-4" style="color:#c7c7c7">No pickup requests yet.</div>
+  {% endif %}
+</div>
+
+{% endblock %}

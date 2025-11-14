@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Request Pickup{% endblock %}
+{% block content %}
+<div class="card-container">
+  <div class="card-dark p-4 form-card">
+    <h2 class="mb-3 text-center" style="color:#fff;font-weight:700">Request Pickup</h2>
+    <form method="POST">
+      <label>Priority</label>
+      <select name="priority" class="input-field" required>
+        <option value="urgent">urgent</option>
+        <option value="soon">soon</option>
+      </select>
+      <label>Preferred Time</label>
+      <input type="time" name="preferred_time" class="input-field" required>
+      <label>Instructions (optional)</label>
+      <textarea name="instructions" class="input-field" placeholder="Any special instructions..."></textarea>
+      <button class="btn btn-primary w-100 mt-2">Submit Request</button>
+      <a class="btn btn-outline-light w-100 mt-2" href="{{ url_for('dashboard') }}">Cancel</a>
+    </form>
+  </div>
+</div>
+{% endblock %}
